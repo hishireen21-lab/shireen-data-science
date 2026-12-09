@@ -15,7 +15,7 @@ export function portfolioMetadata(): Metadata {
     metadataBase: metadataOrigin(),
     alternates: url ? { canonical: url } : undefined,
     robots: { index, follow: index },
-    verification: index ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+    verification: index ? { google: process.env.GOOGLE_SITE_VERIFICATION ?? "rSnCxZdb7RS5eRWXC2eUwJJcrq6ojy7PlhWCcqUORew" } : undefined,
     openGraph: { type: "profile", title, description, firstName: portfolio.givenName, lastName: portfolio.familyName, locale: "en_IN", url, siteName: portfolio.name },
     twitter: { card: "summary_large_image", title, description },
   };
