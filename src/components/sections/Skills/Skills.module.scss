@@ -1,0 +1,111 @@
+@use "../../../styles/abstracts" as s;
+
+.section {
+  background: var(--color-background-secondary);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.group {
+  @include s.surface;
+  padding: 1.35rem 1.45rem;
+  display: grid;
+  align-content: start;
+  gap: .8rem;
+  transition:
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .25s ease,
+    box-shadow .28s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 .75rem 1.85rem var(--color-shadow);
+
+    .iconWrap {
+      border-color: var(--color-highlight);
+      color: var(--color-highlight);
+    }
+  }
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .45rem;
+  background: var(--color-surface-interactive);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent-primary);
+  transition: border-color .25s ease, color .25s ease;
+}
+
+.group h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.group ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+
+.group li {
+  font-size: .8rem;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-interactive);
+  border: 1px solid var(--color-border);
+  border-radius: .35rem;
+  padding: .22rem .55rem;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.group li.interactiveItem {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.skillBtn {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-interactive);
+  border: 1px solid var(--color-border);
+  border-radius: .35rem;
+  padding: .22rem .55rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 10%, var(--color-surface-interactive));
+  }
+}
+
+.group:hover li {
+  border-color: var(--color-border-strong);
+}
+
+@media (min-width: 38rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: s.$desktop) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

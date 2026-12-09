@@ -1,0 +1,89 @@
+@use "sass:map";
+
+$themes: (
+  light: (
+    background: #f7f6f0,
+    background-secondary: #eeeee6,
+    surface: #fffefa,
+    surface-interactive: #e5ece6,
+    accent-primary: #185c46,
+    accent-hover: #104735,
+    accent-secondary: #927039,
+    highlight: #236b51,
+    text: #14251d,
+    text-secondary: #52645a,
+    text-muted: #596b60,
+    border: #d5ded5,
+    border-strong: #a9bbae,
+    button-outline: #718578,
+    button-text: #fffefa,
+    button: #185c46,
+    button-hover: #104735,
+    focus: #185c46,
+    atmosphere: rgb(103 154 127 / .17),
+    texture: rgb(112 93 56 / .11),
+    grid: rgb(47 103 77 / .15),
+    graphic: rgb(40 122 93 / .25),
+    graphic-secondary: rgb(146 112 57 / .33),
+    shadow: rgb(40 65 51 / .13),
+    shadow-raised: rgb(40 65 51 / .22),
+  ),
+  dark: (
+    background: #090d0c,
+    background-secondary: #101815,
+    surface: #17231f,
+    surface-interactive: #1d2c26,
+    accent-primary: #c8a96b,
+    accent-hover: #dfc28a,
+    accent-secondary: #245c49,
+    highlight: #75b99a,
+    text: #f2eee5,
+    text-secondary: #a4b3aa,
+    text-muted: #87978e,
+    border: #293a32,
+    border-strong: #405348,
+    button-outline: #65796e,
+    button-text: #090d0c,
+    button: #75b99a,
+    button-hover: #98cfb5,
+    focus: #75b99a,
+    atmosphere: rgb(36 92 73 / .3),
+    texture: rgb(164 179 170 / .10),
+    grid: rgb(117 185 154 / .14),
+    graphic: rgb(117 185 154 / .3),
+    graphic-secondary: rgb(200 169 107 / .35),
+    shadow: rgb(0 0 0 / .24),
+    shadow-raised: rgb(0 0 0 / .46),
+  ),
+);
+
+@mixin apply-theme($name) {
+  @each $token, $value in map.get($themes, $name) {
+    --color-#{$token}: #{$value};
+  }
+}
+
+@mixin theme {
+  :root {
+    --color-link: var(--color-accent-hover);
+    --color-active: var(--color-accent-hover);
+    --color-overlay: color-mix(in srgb, var(--color-background) 96%, transparent);
+    --color-selection: var(--color-button);
+    --color-selection-text: var(--color-button-text);
+    --color-scrollbar: var(--color-button-outline);
+    --color-print-background: #fff;
+    --color-print-text: #161916;
+    --color-print-rule: #7c8f83;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    @include apply-theme(dark);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    @include apply-theme(light);
+    color-scheme: light;
+  }
+}

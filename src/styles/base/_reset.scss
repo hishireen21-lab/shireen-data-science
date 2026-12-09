@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+img, svg { display: block; }
+img { max-inline-size: 100%; }
+button, summary { font: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }

@@ -1,0 +1,492 @@
+@use "../../../styles/abstracts" as s;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.15rem;
+  padding: .35rem .8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: .78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+
+  &:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  &[aria-selected="true"] {
+    border-color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-interactive));
+    color: var(--color-highlight);
+  }
+}
+
+.tabCount {
+  font-size: .7rem;
+  opacity: .75;
+}
+
+.activeFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .3rem .4rem .3rem .8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-interactive);
+  color: var(--color-text-secondary);
+  font-size: .78rem;
+
+  strong {
+    color: var(--color-highlight);
+    font-weight: 700;
+  }
+}
+
+.clearFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .22rem .55rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.card {
+  @include s.surface;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  overflow: clip;
+  background:
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--color-highlight) 8%, transparent), transparent 48%),
+    var(--color-surface);
+  transition:
+    transform .32s cubic-bezier(.22, 1, .36, 1),
+    border-color .28s ease,
+    box-shadow .32s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-highlight), var(--color-accent-primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .36s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 1rem 2.4rem var(--color-shadow-raised);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .icon {
+      border-color: var(--color-highlight);
+      background: color-mix(in srgb, var(--color-highlight) 14%, var(--color-surface-interactive));
+      transform: scale(1.05);
+    }
+  }
+}
+
+.top {
+  display: grid;
+  gap: .75rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .15rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: .5rem;
+  color: var(--color-highlight);
+  background: var(--color-surface-interactive);
+  transition: border-color .28s ease, background-color .28s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+
+.domain {
+  @include s.label;
+  color: var(--color-highlight);
+  margin-right: auto;
+}
+
+.index {
+  @include s.label;
+  color: var(--color-text-muted);
+  font-size: .7rem;
+  padding: .2rem .5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background-secondary);
+}
+
+.card h3 {
+  font: 780 clamp(1.28rem, 2.2vw, 1.65rem)/1.2 s.$display;
+  letter-spacing: -.04em;
+}
+
+.overview {
+  color: var(--color-text-secondary);
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.details {
+  display: grid;
+  gap: .9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: .83rem;
+  color: var(--color-text-secondary);
+}
+
+.details dt {
+  @include s.label;
+  color: var(--color-text-muted);
+  font-size: .68rem;
+  margin-bottom: .35rem;
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .3rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.pipelineStep {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .8rem;
+}
+
+.stepArrow {
+  color: var(--color-highlight);
+  flex: none;
+  opacity: .8;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+
+.techTag {
+  display: inline-flex;
+  align-items: center;
+  padding: .22rem .55rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-interactive);
+  border: 1px solid var(--color-border);
+  border-radius: .35rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-text);
+  }
+
+  .card:hover & {
+    border-color: var(--color-border-strong);
+  }
+}
+
+.techActive {
+  border-color: var(--color-highlight) !important;
+  background: color-mix(in srgb, var(--color-highlight) 16%, var(--color-surface-interactive));
+  color: var(--color-highlight) !important;
+}
+
+.preview {
+  margin-top: .35rem;
+  padding: .45rem;
+  border: 1px solid var(--color-border);
+  border-radius: .55rem;
+  background: var(--color-background-secondary);
+}
+
+.previewImg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .35rem;
+  background: #090d0c;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+
+  .card:hover & {
+    transform: scale(1.015);
+  }
+}
+
+.previewContain {
+  object-fit: contain;
+  background: #fff;
+}
+
+.preview figcaption {
+  margin-top: .45rem;
+  font-size: .72rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.repoRow {
+  padding-top: .25rem;
+}
+
+.repoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .72rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: s.$radius;
+  background: var(--color-surface-interactive);
+  color: var(--color-highlight);
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 12%, var(--color-surface-interactive));
+    transform: translateY(-1px);
+  }
+}
+
+.reposSection {
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.reposHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.reposEyebrow {
+  @include s.label;
+  color: var(--color-highlight);
+  margin-bottom: .35rem;
+}
+
+.reposTitle {
+  font: 760 clamp(1.25rem, 2.2vw, 1.65rem)/1.18 s.$display;
+  letter-spacing: -.04em;
+}
+
+.reposProfileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .38rem .78rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: s.$radius;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+    background: var(--color-surface-interactive);
+  }
+}
+
+.reposGrid {
+  display: grid;
+  gap: .85rem;
+}
+
+.repoCard {
+  @include s.surface;
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .25s ease,
+    box-shadow .28s ease,
+    background-color .25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-interactive);
+    box-shadow: 0 .65rem 1.6rem var(--color-shadow);
+
+    .repoCardArrow {
+      transform: translate(2px, -2px);
+      color: var(--color-highlight);
+    }
+  }
+}
+
+.repoCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.repoStack {
+  @include s.label;
+  font-size: .64rem;
+  color: var(--color-highlight);
+}
+
+.repoCardArrow {
+  color: var(--color-text-muted);
+  transition: transform .22s ease, color .22s ease;
+}
+
+.repoName {
+  font-size: .92rem;
+  font-weight: 750;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.repoSummary {
+  font-size: .82rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+@media (min-width: 40rem) {
+  .reposGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: s.$desktop) {
+  .reposGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 44rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: start;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .card:last-child .details {
+    padding-top: 0;
+    padding-inline-start: 2rem;
+    border-top: 0;
+    border-inline-start: 1px solid var(--color-border);
+  }
+}
+
+@media print {
+  .grid { display: block; }
+  .card {
+    margin-bottom: .75rem;
+    break-inside: avoid;
+    background: none;
+  }
+  .card:last-child { display: block; }
+  .card:last-child .details {
+    padding-inline-start: 0;
+    padding-top: .75rem;
+    border-inline-start: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .reposGrid {
+    grid-template-columns: 1fr;
+  }
+  .repoCard {
+    break-inside: avoid;
+    &::after {
+      font-size: 8pt;
+      word-break: break-all;
+    }
+  }
+  .repoCardArrow {
+    display: none;
+  }
+}

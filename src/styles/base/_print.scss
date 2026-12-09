@@ -1,0 +1,19 @@
+@media print {
+  :root { color-scheme: light !important; }
+  *, *::before, *::after {
+    background: transparent !important;
+    color: var(--color-print-text) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    border-color: var(--color-print-rule) !important;
+  }
+  body { background: var(--color-print-background) !important; font-size: 10pt; }
+  header, footer, [data-print-hide], .skipLink { display: none !important; }
+  main section { padding-block: 1rem !important; }
+  main article, main li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  h1 { font-size: 35pt !important; }
+  h2 { font-size: 23pt !important; }
+  a[href^="https://"]::after { content: " (" attr(href) ")"; }
+}

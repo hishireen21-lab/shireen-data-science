@@ -1,0 +1,35 @@
+@use "../../styles/abstracts" as s;
+
+.container { @include s.container; }
+.section { @include s.section; }
+.heading {
+  font: 760 s.$heading-size/1.06 s.$display;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
+}
+.action {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--color-button-outline);
+  border-radius: s.$radius;
+  font-size: .82rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+  &:hover { transform: translateY(-2px); }
+}
+.solid {
+  background: var(--color-button);
+  color: var(--color-button-text);
+  border-color: var(--color-button);
+  &:hover { background: var(--color-button-hover); color: var(--color-button-text); border-color: var(--color-button-hover); }
+}
+.outline {
+  color: var(--color-text);
+  &:hover { color: var(--color-accent-hover); border-color: var(--color-highlight); background: var(--color-surface-interactive); }
+}

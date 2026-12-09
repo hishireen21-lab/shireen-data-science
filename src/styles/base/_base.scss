@@ -1,0 +1,20 @@
+@use "../abstracts" as s;
+
+html {
+  scroll-padding-top: calc(#{s.$header-height} + 1.25rem);
+  scrollbar-color: var(--color-scrollbar) var(--color-background);
+}
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 400 1rem/#{s.$body-leading} s.$body;
+  overflow-wrap: break-word;
+}
+::selection { background: var(--color-selection); color: var(--color-selection-text); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+a { text-underline-offset: .25em; }
+a:hover { color: var(--color-link); }
+h1, h2, h3 { line-height: 1.04; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

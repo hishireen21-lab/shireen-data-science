@@ -1,0 +1,19 @@
+@use "../../../styles/abstracts" as s;
+.entry {
+  @include s.surface;
+  display: grid;
+  gap: 1.5rem clamp(2rem, 7vw, 6rem);
+  padding: clamp(1.35rem, 4vw, 3rem);
+  position: relative;
+  border-inline-start: 2px solid var(--color-accent-primary);
+  transition: border-color .28s ease, box-shadow .28s ease;
+  &:hover {
+    box-shadow: 0 .85rem 2.2rem var(--color-shadow);
+  }
+}
+.entry h3 { font: 770 clamp(1.45rem, 3vw, 2.25rem)/1.12 s.$display; letter-spacing: -.045em; margin-block: .5rem; }
+.period { @include s.label; color: var(--color-highlight); }
+.role, .entry ul { color: var(--color-text-secondary); }
+.entry ul { padding-inline-start: 1.1rem; display: grid; gap: .65rem; }
+.entry li::marker { color: var(--color-accent-primary); }
+@media (min-width: s.$tablet) { .entry { grid-template-columns: .78fr 1.22fr; } }

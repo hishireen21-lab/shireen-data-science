@@ -1,0 +1,236 @@
+@use "../../../styles/abstracts" as s;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 15% 85%, color-mix(in srgb, var(--color-atmosphere) 75%, transparent), transparent 60%),
+    var(--color-background-secondary);
+}
+
+.layout {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.summary {
+  display: grid;
+  gap: 0;
+}
+
+.eyebrow {
+  @include s.label;
+  color: var(--color-highlight);
+  margin-bottom: .75rem;
+}
+
+.summary h2 {
+  margin-block-end: 1rem;
+}
+
+.intro {
+  max-width: 40ch;
+  color: var(--color-text-secondary);
+  font-size: clamp(.98rem, 1.25vw, 1.06rem);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1.5rem;
+}
+
+.utilityBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.35rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: s.$radius;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-text);
+    background: var(--color-surface-interactive);
+    transform: translateY(-1px);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: .55rem;
+  font-style: normal;
+}
+
+.card,
+.socialCard {
+  @include s.surface;
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  padding: .62rem .85rem;
+  transition:
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    border-color .25s ease,
+    box-shadow .28s ease,
+    background-color .25s ease;
+}
+
+.card:hover,
+.socialCard:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 .65rem 1.6rem var(--color-shadow);
+}
+
+.socialCard {
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: var(--color-surface-interactive);
+
+    .arrow {
+      transform: translate(2px, -2px);
+      color: var(--color-highlight);
+    }
+  }
+}
+
+.iconBadge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .42rem;
+  background: var(--color-surface-interactive);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-highlight);
+}
+
+.cardBody {
+  display: grid;
+  gap: .05rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.cardLabel {
+  @include s.label;
+  font-size: .63rem;
+  line-height: 1.25;
+  color: var(--color-text-muted);
+}
+
+.cardValue,
+.socialHandle {
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+a.cardValue:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.arrow {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), color .25s ease;
+}
+
+.socialGrid {
+  display: grid;
+  gap: .55rem;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 1.9rem;
+  padding: .25rem .62rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: s.$radius;
+  background: var(--color-surface-interactive);
+  color: var(--color-text-secondary);
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+
+  &:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-text);
+    transform: translateY(-1px);
+  }
+}
+
+.copied {
+  border-color: var(--color-highlight);
+  background: color-mix(in srgb, var(--color-highlight) 16%, var(--color-surface-interactive));
+  color: var(--color-highlight);
+}
+
+@media (min-width: 34rem) {
+  .socialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: s.$tablet) {
+  .layout {
+    grid-template-columns: .92fr 1.08fr;
+  }
+}
+
+@media print {
+  .section { background: none; }
+  .socialGrid {
+    grid-template-columns: 1fr;
+  }
+  .card,
+  .socialCard {
+    padding: .5rem .75rem;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .socialCard {
+    flex-wrap: wrap;
+    row-gap: .15rem;
+  }
+  .socialCard::after {
+    flex-basis: 100%;
+    padding-inline-start: 2.72rem;
+    font-size: 8.5pt;
+    word-break: break-all;
+  }
+  .arrow {
+    display: none;
+  }
+}
