@@ -1,28 +1,34 @@
 # Shireen Khan | Data Scientist Portfolio
 
-A one-page recruiting portfolio built with Next.js App Router. The professional content renders on the server and comes from the original, downloadable two-page resume.
+A single-page recruiting portfolio built with Next.js App Router, TypeScript, Sass Modules, GSAP, and Lenis.
 
-## Run locally
+## Getting Started
 
-Use Node.js 22 or newer and npm.
+Requires Node.js 22+ and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For a production-mode check, run `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run start`. Use `npm install` to update dependencies intentionally.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Project guides
+## Scripts
 
-- [Agent operating protocol](AGENTS.md)
-- [Project context](docs/PROJECT_CONTEXT.md) and [handoff and verification](docs/PROJECT_STATUS.md)
-- [Architecture](docs/ARCHITECTURE.md) and [application flow](docs/APPLICATION_FLOW.md)
-- [Design system and theme](docs/DESIGN_SYSTEM.md)
-- [Content](docs/CONTENT_GUIDELINES.md) and [motion](docs/ANIMATION_GUIDELINES.md)
-- [Development](docs/DEVELOPMENT_GUIDELINES.md), [deployment](docs/DEPLOYMENT.md), and [search visibility](docs/SEO_GUIDELINES.md)
-- [Decision log](docs/DECISIONS.md)
+- `npm run dev` — Start local development server
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Run Next.js typegen and TypeScript compiler check
+- `npm run build` — Create production build
+- `npm run start` — Serve production build
 
-Use the header theme control to select Light, Dark, or System. Edit both palettes in `src/styles/abstracts/_theme.scss`. The supplied portrait is served from `public/images/shireen-khan.webp`.
+## Features
 
-For Vercel, import the repository with the Next.js preset and set the canonical `SITE_URL` only on Production. The local site and previews default to noindex.
+- Dark-first obsidian and ivory theme with Light / Dark / System switcher (`src/styles/abstracts/_theme.scss`)
+- Interactive project category and skill cross-filtering
+- Scroll-triggered GSAP + Lenis choreography with reduced-motion support
+- Print-ready summary layout and downloadable PDF resume (`public/resume/`)
+- Canonical metadata, JSON-LD structured data, sitemap, and Open Graph / Twitter cards
+
+## Deployment
+
+Import the repository into Vercel using the Next.js preset and set `SITE_URL` in **Production** environment variables to your live domain.
