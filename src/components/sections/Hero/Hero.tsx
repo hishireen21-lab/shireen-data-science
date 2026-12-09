@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
-import portrait from "../../../../public/images/shireen-khan.webp";
+import portrait from "../../../../public/images/shireen-khan-portrait.jpg";
 import { locationLabel, portfolio } from "@/data/portfolio";
 import { Action, Container, ResumeLink } from "@/components/ui/UI";
 import s from "./Hero.module.scss";

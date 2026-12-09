@@ -90,7 +90,7 @@
 }
 .portrait {
   position: relative;
-  width: min(100%, 25.5rem);
+  width: min(100%, 22rem);
   padding: .55rem;
   background: linear-gradient(155deg, var(--color-surface-interactive), var(--color-surface));
   border: 1px solid var(--color-border-strong);
@@ -119,11 +119,9 @@
   }
 }
 .portrait img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.065;
-  object-fit: cover;
-  object-position: center 39%;
   border-radius: .4rem;
 }
 @media (min-width: s.$tablet) {
